@@ -16,8 +16,10 @@ services:
       - MQTT_BROKER_HOST=mosquitto
       - REDIS_HOST=redis
       - POSTGRESQL_HOST=postgres
-      - POSTGRESQL__DSN=postgres://${POSTGRES_USER:-chirpstack}:${POSTGRES_PASSWORD:-chirpstack}@postgres/${POSTGRES_DB:-chirpstack}?sslmode=disable
-      - API__SECRET=${API_SECRET:?Set API_SECRET di file .env (jalankan openssl rand -base64 32)}
+      - POSTGRES_USER=${POSTGRES_USER:-chirpstack}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-chirpstack}
+      - POSTGRES_DB=${POSTGRES_DB:-chirpstack}
+      - API_SECRET=${API_SECRET:?Set API_SECRET di file .env (jalankan openssl rand -base64 32)}
     ports:
       - "${WEB_PORT:-3022}:8080"
 

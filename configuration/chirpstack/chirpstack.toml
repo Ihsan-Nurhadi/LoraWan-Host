@@ -4,7 +4,7 @@
 
 # PostgreSQL configuration.
 [postgresql]
-  dsn="postgres://chirpstack:chirpstack@$POSTGRESQL_HOST/chirpstack?sslmode=disable"
+  dsn="postgres://$POSTGRES_USER:$POSTGRES_PASSWORD@$POSTGRESQL_HOST/$POSTGRES_DB?sslmode=disable"
   max_open_connections=10
 
 # Redis configuration.
@@ -24,7 +24,7 @@
 # API interface configuration.
 [api]
   bind="0.0.0.0:8080"
-  secret="you-must-replace-this-via-env-API__SECRET"
+  secret="$API_SECRET"
 
 # Monitoring / Gateway backend integration.
 [integration]
