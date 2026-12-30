@@ -1,0 +1,39 @@
+# Gateway backend configuration (LoRa Basics Station - AS923-2).
+[backend]
+  type="basic_station"
+
+  [backend.basic_station]
+    bind=":3001"
+    region="AS923_2"
+    frequency_min=920000000
+    frequency_max=923000000
+    concentrators=[
+      {
+        multi_sf_channels=[
+          921400000,
+          921600000,
+          921800000,
+          922000000,
+          922200000,
+          922400000,
+          922600000,
+          922800000,
+        ]
+      }
+    ]
+
+# Integration configuration (MQTT).
+[integration]
+  marshaler="protobuf"
+
+  [integration.mqtt]
+    event_topic_template="as923_2/gateway/{{ .GatewayID }}/event/{{ .EventType }}"
+    state_topic_template="as923_2/gateway/{{ .GatewayID }}/state/{{ .StateType }}"
+    command_topic_template="as923_2/gateway/{{ .GatewayID }}/command/#"
+
+    [integration.mqtt.auth]
+      type="generic"
+
+      [integration.mqtt.auth.generic]
+        servers=["tcp://mosquitto:1883"]
+        clean_session=true

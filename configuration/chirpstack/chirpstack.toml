@@ -1,0 +1,35 @@
+# Logging configuration.
+[logging]
+  level="info"
+
+# PostgreSQL configuration.
+[postgresql]
+  dsn="postgres://chirpstack:chirpstack@$POSTGRESQL_HOST/chirpstack?sslmode=disable"
+  max_open_connections=10
+
+# Redis configuration.
+[redis]
+  servers=[
+    "redis://$REDIS_HOST/",
+  ]
+  tls_enabled=false
+
+# Network related configuration.
+[network]
+  net_id="000000"
+  enabled_regions=[
+    "as923_2",
+  ]
+
+# API interface configuration.
+[api]
+  bind="0.0.0.0:8080"
+  secret="you-must-replace-this-via-env-API__SECRET"
+
+# Monitoring / Gateway backend integration.
+[integration]
+  enabled=["mqtt"]
+
+  [integration.mqtt]
+    server="tcp://$MQTT_BROKER_HOST:1883/"
+    json=true

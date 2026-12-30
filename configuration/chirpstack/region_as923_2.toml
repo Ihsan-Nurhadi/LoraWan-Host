@@ -1,0 +1,70 @@
+# AS923-2 (Indonesia 920-923 MHz) region configuration.
+[[regions]]
+  id="as923_2"
+  description="AS923-2"
+  common_name="AS923_2"
+
+  [regions.gateway]
+    force_gws_private=false
+
+    [regions.gateway.backend]
+      enabled="mqtt"
+
+      [regions.gateway.backend.mqtt]
+        topic_prefix="as923_2"
+        server="tcp://$MQTT_BROKER_HOST:1883"
+        clean_session=true
+        client_id=""
+
+  [regions.network]
+    installation_margin=10
+    rx_window=0
+    rx1_delay=1
+    rx1_dr_offset=0
+    rx2_dr=2
+    rx2_frequency=921400000
+    rx2_prefer_on_rx1_dr_lt=0
+    rx2_prefer_on_link_budget=false
+    downlink_tx_power=-1
+    disable_adr=false
+    disable_mac_commands=false
+    disable_rx_parameters=false
+    disable_ping_slot_channels=false
+    class_b_ping_slot_dr=2
+    class_b_ping_slot_frequency=921400000
+    min_gw_diversity=1
+
+    [regions.network.as923]
+      dwell_time_400ms=true
+      uplink_dwell_time_limit=0
+      downlink_dwell_time_limit=0
+
+    [[regions.network.extra_channels]]
+      frequency=921600000
+      min_dr=0
+      max_dr=5
+
+    [[regions.network.extra_channels]]
+      frequency=921800000
+      min_dr=0
+      max_dr=5
+
+    [[regions.network.extra_channels]]
+      frequency=922000000
+      min_dr=0
+      max_dr=5
+
+    [[regions.network.extra_channels]]
+      frequency=922200000
+      min_dr=0
+      max_dr=5
+
+    [[regions.network.extra_channels]]
+      frequency=922400000
+      min_dr=0
+      max_dr=5
+
+    [[regions.network.extra_channels]]
+      frequency=922600000
+      min_dr=0
+      max_dr=5
