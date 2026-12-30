@@ -67,7 +67,7 @@ docker compose ps
 | Semtech UDP Gateway | `dev.nayakacloud.com:1700` | UDP |
 | Basics Station Gateway | `ws://dev.nayakacloud.com:3023` | TCP |
 | REST API (internal) | `127.0.0.1:8090` | TCP |
-| Mosquitto MQTT (internal) | `127.0.0.1:1883` | TCP |
+| Mosquitto MQTT (internal) | Hanya di jaringan internal Docker (`mosquitto:1883`, tidak diekspos ke host) | TCP |
 
 - Login awal Web UI: `admin` / `admin` *(segera ganti password setelah login pertama)*.
 - Pastikan port **`3022/tcp`**, **`1700/udp`**, dan **`3023/tcp`** dibuka di firewall VPS (UFW / Security Group provider).
