@@ -4,7 +4,7 @@
 
   [backend.basic_station]
     bind=":3001"
-    region="AS923_2"
+    region="AS923"
     frequency_min=920000000
     frequency_max=923000000
     concentrators=[
